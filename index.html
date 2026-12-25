@@ -1,0 +1,760 @@
+# Hệ Thống Ôn Thi Chuyên Sâu Triết Học Mác - Lênin (75 Trắc Nghiệm & 18 Tự Luận)
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ôn Thi Triết Học Mác - Lênin (75 Trắc Nghiệm & 18 Tự Luận)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+        .perspective-1000 { perspective: 1000px; }
+        .transform-style-3d { transform-style: preserve-3d; }
+        .backface-hidden { backface-visibility: hidden; }
+        .rotate-y-180 { transform: rotateY(180deg); }
+        .transition-transform-500 { transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
+    </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 shrink-0">
+                <div class="w-9 h-9 rounded-xl bg-red-700 text-amber-300 flex items-center justify-center font-extrabold shadow-sm">ML</div>
+                <div>
+                    <h1 class="font-bold text-sm sm:text-base text-slate-900 leading-tight">Triết Học Mác - Lênin</h1>
+                    <p class="text-[11px] text-slate-500 hidden md:block">Ngân hàng 75 câu Trắc nghiệm & 18 câu Tự luận</p>
+                </div>
+            </div>
+
+            <nav class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl overflow-x-auto">
+                <button onclick="switchTab('outline')" id="tab-outline" class="nav-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-red-700 shadow-sm whitespace-nowrap">
+                    1. Đề cương 3 Chương
+                </button>
+                <button onclick="switchTab('study')" id="tab-study" class="nav-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 whitespace-nowrap">
+                    2. Ôn Trắc nghiệm (75)
+                </button>
+                <button onclick="switchTab('quiz')" id="tab-quiz" class="nav-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 whitespace-nowrap">
+                    3. Thi thử
+                </button>
+                <button onclick="switchTab('essay')" id="tab-essay" class="nav-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 whitespace-nowrap">
+                    4. Tự luận (18)
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg flex items-center gap-2 text-sm font-medium">
+            <span id="toast-icon">✅</span>
+            <span id="toast-msg">Thông báo</span>
+        </div>
+    </div>
+
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6">
+
+        <!-- ================= TAB 1: ĐỀ CƯƠNG CHI TIẾT ================= -->
+        <section id="view-outline" class="space-y-6">
+            <div class="bg-gradient-to-r from-red-800 to-red-700 text-white rounded-2xl p-5 sm:p-6 shadow-md flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <span class="inline-block px-2.5 py-0.5 rounded-full bg-red-950/50 text-amber-300 text-xs font-bold uppercase mb-2">Bám sát 223 trang Giáo trình (2021)</span>
+                    <h2 class="text-lg sm:text-2xl font-bold">Hệ Thống Kiến Thức Ôn Thi Triết Học Mác - Lênin</h2>
+                    <p class="text-xs sm:text-sm text-red-100 mt-1">Gồm 75 câu hỏi trắc nghiệm chuyên sâu (25 câu/chương) và 18 câu hỏi tự luận gốc cuối chương.</p>
+                </div>
+                <div class="flex flex-wrap gap-2 shrink-0">
+                    <button onclick="switchTab('study')" class="bg-white text-red-800 hover:bg-red-50 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold shadow-sm">
+                        Học 75 câu TN →
+                    </button>
+                    <button onclick="switchTab('quiz')" class="bg-amber-400 text-red-950 hover:bg-amber-300 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold shadow-sm">
+                        Thi thử ngay →
+                    </button>
+                </div>
+            </div>
+
+            <div class="space-y-5">
+                <!-- Chương 1 -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                        <h3 class="text-base sm:text-lg font-extrabold text-red-800">CHƯƠNG 1: KHÁI LUẬN VỀ TRIẾT HỌC VÀ TRIẾT HỌC MÁC - LÊNIN (Tr. 8 - 54)</h3>
+                        <button onclick="startChapterQuiz('Chương 1')" class="text-xs font-bold text-red-700 bg-red-50 hover:bg-red-100 px-3 py-1.5 rounded-lg">Thi 25 câu Chương 1 →</button>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-slate-700 leading-relaxed">
+                        <div class="bg-slate-50 p-4 rounded-xl space-y-1.5">
+                            <p class="font-bold text-slate-900">I. Triết học và vấn đề cơ bản của triết học</p>
+                            <p>• <strong>Nguồn gốc:</strong> Ra đời TK VIII - VI TCN ở phương Đông (Trung Quốc: <em>triết</em> = trí; Ấn Độ: <em>Dar'sana</em> = chiêm ngưỡng) và phương Tây (Hy Lạp: <em>philosophia</em> = yêu mến sự thông thái). Gồm nguồn gốc nhận thức (tư duy trừu tượng) và nguồn gốc xã hội (phân công lao động, giai cấp, trí thức xuất hiện).</p>
+                            <p>• <strong>Vấn đề cơ bản của triết học:</strong> Mối quan hệ giữa tư duy và tồn tại (vật chất và ý thức). Mặt 1 (bản thể luận) chia thành <em>Chủ nghĩa duy vật</em> (chất phác, siêu hình, biện chứng) và <em>Chủ nghĩa duy tâm</em> (chủ quan, khách quan), cùng <em>Nhị nguyên luận</em> (Descartes). Mặt 2 (nhận thức luận) chia thành <em>Thuyết khả tri</em>, <em>Thuyết bất khả tri</em> (Huxley đặt tên 1869; đại biểu Hume, Kant) và <em>Hoài nghi luận</em>.</p>
+                            <p>• <strong>Biện chứng & Siêu hình:</strong> Biện chứng có 3 hình thức lịch sử: tự phát cổ đại, duy tâm cổ điển Đức (Kant, Hegel), duy vật (Mác - Ăngghen).</p>
+                        </div>
+                        <div class="bg-slate-50 p-4 rounded-xl space-y-1.5">
+                            <p class="font-bold text-slate-900">II. Triết học Mác - Lênin và vai trò trong đời sống xã hội</p>
+                            <p>• <strong>Điều kiện ra đời (những năm 40 TK XIX):</strong> PTSX TBCN phát triển; giai cấp vô sản xuất hiện độc lập (khởi nghĩa Lyon, Hiến chương Anh, thợ dệt Xilêdi). Kế thừa Triết học cổ điển Đức (Hegel, Feuerbach), KTCT cổ điển Anh (A. Smith, D. Ricardo), CNXH không tưởng Pháp (Saint Simon, Fourier). Tiền đề KHTN: Định luật bảo toàn & chuyển hóa năng lượng, Thuyết tế bào, Thuyết tiến hóa Darwin.</p>
+                            <p>• <strong>Các tác phẩm mốc:</strong> <em>Luận cương về Phoiơbắc</em> (1845), <em>Hệ tư tưởng Đức</em> (1845-1846), <em>Tuyên ngôn của Đảng Cộng sản</em> (1848), bộ <em>Tư bản</em> (1867).</p>
+                            <p>• <strong>Giai đoạn Lênin & Chức năng:</strong> Lênin bảo vệ CNDV trước khủng hoảng vật lý (<em>CNDV và chủ nghĩa kinh nghiệm phê phán</em>, 1908). Hai chức năng cơ bản: <em>Thế giới quan</em> và <em>Phương pháp luận</em>.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chương 2 -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                        <h3 class="text-base sm:text-lg font-extrabold text-red-800">CHƯƠNG 2: CHỦ NGHĨA DUY VẬT BIỆN CHỨNG (Tr. 55 - 128)</h3>
+                        <button onclick="startChapterQuiz('Chương 2')" class="text-xs font-bold text-red-700 bg-red-50 hover:bg-red-100 px-3 py-1.5 rounded-lg">Thi 25 câu Chương 2 →</button>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm text-slate-700 leading-relaxed">
+                        <div class="bg-slate-50 p-4 rounded-xl space-y-1.5">
+                            <p class="font-bold text-slate-900">I. Vật chất và ý thức</p>
+                            <p>• <strong>Định nghĩa vật chất (Lênin):</strong> Phạm trù triết học chỉ <em>thực tại khách quan</em> đem lại cho con người trong cảm giác, được cảm giác chép lại, chụp lại, phản ánh, tồn tại không lệ thuộc cảm giác.</p>
+                            <p>• <strong>Vận động, không gian, thời gian:</strong> Vận động là phương thức tồn tại (5 hình thức: cơ, lý, hóa, sinh, xã hội); đứng im là tương đối. Không gian, thời gian là hình thức tồn tại khách quan.</p>
+                            <p>• <strong>Ý thức & Quan hệ VC-YT:</strong> Nguồn gốc tự nhiên (bộ óc + thế giới khách quan) và nguồn gốc xã hội quyết định trực tiếp (<em>lao động, ngôn ngữ</em>). Bản chất: hình ảnh chủ quan của thế giới khách quan, phản ánh tích cực, sáng tạo. Kết cấu: tri thức (cốt lõi), tình cảm, ý chí. Nguyên tắc: <em>Tôn trọng tính khách quan kết hợp phát huy tính năng động chủ quan</em>.</p>
+                        </div>
+                        <div class="bg-slate-50 p-4 rounded-xl space-y-1.5">
+                            <p class="font-bold text-slate-900">II. Phép biện chứng duy vật</p>
+                            <p>• <strong>2 Nguyên lý:</strong> Mối liên hệ phổ biến (nguyên tắc <em>toàn diện</em>, <em>lịch sử - cụ thể</em>) và Sự phát triển (nguyên tắc <em>phát triển</em>).</p>
+                            <p>• <strong>6 Cặp phạm trù:</strong> Cái riêng - Cái chung; Nguyên nhân - Kết quả; Tất nhiên - Ngẫu nhiên; Nội dung - Hình thức; Bản chất - Hiện tượng; Khả năng - Hiện thực.</p>
+                            <p>• <strong>3 Quy luật cơ bản:</strong> (1) <em>Lượng - Chất</em> (cách thức phát triển: Độ, Điểm nút, Bước nhảy); (2) <em>Thống nhất & đấu tranh các mặt đối lập</em> (hạt nhân - nguồn gốc, động lực); (3) <em>Phủ định của phủ định</em> (khuynh hướng đi lên, hình thức đường xoáy ốc).</p>
+                        </div>
+                        <div class="bg-slate-50 p-4 rounded-xl space-y-1.5">
+                            <p class="font-bold text-slate-900">III. Lý luận nhận thức</p>
+                            <p>• <strong>Thực tiễn:</strong> Hoạt động vật chất - cảm tính, có tính lịch sử - xã hội cải tạo tự nhiên & xã hội. Gồm 3 hình thức: <em>Sản xuất vật chất</em> (cơ bản nhất), <em>Chính trị - xã hội</em>, <em>Thực nghiệm khoa học</em>.</p>
+                            <p>• <strong>Vai trò thực tiễn:</strong> Cơ sở, động lực, mục đích của nhận thức và là <em>tiêu chuẩn khách quan duy nhất kiểm tra chân lý</em>.</p>
+                            <p>• <strong>Con đường nhận thức:</strong> Trực quan sinh động (cảm giác, tri giác, biểu tượng) → Tư duy trừu tượng (khái niệm, phán đoán, suy lý) → Thực tiễn. Chân lý có tính khách quan, tương đối, tuyệt đối, cụ thể.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chương 3 -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                        <h3 class="text-base sm:text-lg font-extrabold text-red-800">CHƯƠNG 3: CHỦ NGHĨA DUY VẬT LỊCH SỬ (Tr. 129 - 219)</h3>
+                        <button onclick="startChapterQuiz('Chương 3')" class="text-xs font-bold text-red-700 bg-red-50 hover:bg-red-100 px-3 py-1.5 rounded-lg">Thi 25 câu Chương 3 →</button>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-slate-700 leading-relaxed">
+                        <div class="bg-slate-50 p-4 rounded-xl space-y-1.5">
+                            <p class="font-bold text-slate-900">I & II. Hình thái KT-XH, Giai cấp và Dân tộc</p>
+                            <p>• <strong>Sản xuất vật chất & LLSX - QHSX:</strong> Sản xuất vật chất là cơ sở tồn tại xã hội. LLSX (người lao động + TLSX; công cụ lao động động nhất) quyết định QHSX (sở hữu TLSX quyết định nhất, tổ chức quản lý, phân phối).</p>
+                            <p>• <strong>CSHT & KTTT:</strong> CSHT (toàn bộ QHSX) quyết định KTTT (tư tưởng + thiết chế, mạnh nhất là Nhà nước); KTTT tác động trở lại CSHT. Sự phát triển các hình thái KT-XH là <em>quá trình lịch sử - tự nhiên</em> (bao hàm cả "bỏ qua" TBCN ở Việt Nam).</p>
+                            <p>• <strong>Giai cấp & Dân tộc:</strong> Giai cấp ra đời trực tiếp do tư hữu TLSX. Đấu tranh giai cấp là động lực trực tiếp của lịch sử xã hội có giai cấp. Cộng đồng người: <em>Thị tộc → Bộ lạc → Bộ tộc → Dân tộc</em>.</p>
+                        </div>
+                        <div class="bg-slate-50 p-4 rounded-xl space-y-1.5">
+                            <p class="font-bold text-slate-900">III, IV & V. Nhà nước, Cách mạng XH, Ý thức XH & Con người</p>
+                            <p>• <strong>Nhà nước & Cách mạng XH:</strong> Nhà nước ra đời trực tiếp do mâu thuẫn giai cấp không thể điều hòa; có 3 đặc trưng (lãnh thổ, cưỡng chế, thuế khóa) và 4 kiểu (chủ nô, phong kiến, tư sản, vô sản). Cách mạng XH bùng nổ khi có <em>tình thế cách mạng</em> + <em>nhân tố chủ quan</em> + <em>thời cơ cách mạng</em>.</p>
+                            <p>• <strong>Tồn tại XH & Ý thức XH:</strong> Tồn tại xã hội (PTSX vật chất cơ bản nhất) quyết định ý thức xã hội. Tính độc lập tương đối của YTXH: thường lạc hậu hơn, có thể vượt trước, tính kế thừa, tác động qua lại giữa các hình thái và tác động trở lại TTXH.</p>
+                            <p>• <strong>Con người & Quần chúng nhân dân:</strong> Con người là thực thể sinh học - xã hội; bản chất con người là <em>tổng hòa những quan hệ xã hội</em>. Quần chúng nhân dân là chủ thể sáng tạo chân chính, quyết định lịch sử.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TAB 2: ÔN TẬP 75 CÂU TRẮC NGHIỆM ================= -->
+        <section id="view-study" class="hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+                <div>
+                    <h2 class="font-bold text-lg text-slate-900">Ngân Hàng 75 Câu Trắc Nghiệm Ôn Thi</h2>
+                    <p class="text-xs text-slate-500">Học theo Flashcard hoặc Danh sách chi tiết có trích dẫn số trang giáo trình</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <select id="study-chapter-filter" onchange="applyStudyFilter()" class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-xs font-semibold outline-none">
+                        <option value="all">Tất cả 3 Chương (75 câu)</option>
+                        <option value="Chương 1">Chương 1 (25 câu)</option>
+                        <option value="Chương 2">Chương 2 (25 câu)</option>
+                        <option value="Chương 3">Chương 3 (25 câu)</option>
+                    </select>
+                    <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl">
+                        <button onclick="setStudyMode('list')" id="btn-mode-list" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-red-700 shadow-sm">Danh sách câu hỏi</button>
+                        <button onclick="setStudyMode('flashcard')" id="btn-mode-flashcard" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600">Thẻ Flashcard</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- List Mode (Default for fast exam cramming) -->
+            <div id="study-list-container" class="space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <input type="text" id="study-search" onkeyup="renderStudyList()" placeholder="Tìm kiếm câu hỏi theo từ khóa (VD: Lênin, bước nhảy, LLSX...)" class="w-full sm:w-96 px-4 py-2 text-sm bg-white border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-red-600">
+                    <label class="flex items-center gap-2 text-sm text-slate-600 cursor-pointer select-none">
+                        <input type="checkbox" id="toggle-hide-answers" onchange="renderStudyList()" class="rounded text-red-700">
+                        <span>Ẩn đáp án để tự kiểm tra</span>
+                    </label>
+                </div>
+                <div id="study-list-items" class="space-y-3"></div>
+            </div>
+
+            <!-- Flashcard Mode -->
+            <div id="study-flashcard-container" class="hidden max-w-2xl mx-auto space-y-5">
+                <div class="flex items-center justify-between text-xs font-medium text-slate-500">
+                    <div class="flex items-center gap-2">
+                        <span id="fc-counter" class="font-bold text-slate-700">Thẻ 1 / 75</span>
+                        <span id="fc-chapter-tag" class="px-2 py-0.5 rounded bg-red-50 text-red-700 font-semibold">Chương 1</span>
+                    </div>
+                    <span id="fc-status-badge" class="px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-700">Đang ôn</span>
+                </div>
+                <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+                    <div id="fc-progress-bar" class="bg-red-700 h-full transition-all duration-300" style="width: 2%"></div>
+                </div>
+
+                <div onclick="flipCard()" class="perspective-1000 cursor-pointer select-none h-96">
+                    <div id="flashcard-inner" class="relative w-full h-full transform-style-3d transition-transform-500">
+                        <div class="absolute inset-0 backface-hidden bg-white rounded-3xl border-2 border-slate-200 shadow-md p-6 flex flex-col justify-between">
+                            <div class="flex justify-between items-center">
+                                <span class="text-xs font-bold uppercase text-red-700 bg-red-50 px-3 py-1 rounded-full">Câu hỏi</span>
+                                <span class="text-xs text-slate-400">Nhấn để lật thẻ ↻</span>
+                            </div>
+                            <div class="my-auto overflow-y-auto py-2">
+                                <h3 id="fc-question" class="text-base sm:text-lg font-bold text-slate-800 leading-relaxed mb-3"></h3>
+                                <div id="fc-options" class="space-y-1.5 text-xs sm:text-sm text-slate-600"></div>
+                            </div>
+                            <div class="text-center text-xs text-slate-400">Tự chọn đáp án trước khi lật</div>
+                        </div>
+
+                        <div class="absolute inset-0 backface-hidden rotate-y-180 bg-slate-900 text-white rounded-3xl border-2 border-slate-700 shadow-xl p-6 flex flex-col justify-between">
+                            <div class="flex justify-between items-center">
+                                <span class="text-xs font-bold uppercase text-emerald-300 bg-emerald-950/90 border border-emerald-700/60 px-3 py-1 rounded-full">Đáp án đúng</span>
+                                <span class="text-xs text-slate-400">Nhấn để quay lại ↺</span>
+                            </div>
+                            <div class="my-auto space-y-3 overflow-y-auto py-2">
+                                <div id="fc-answer" class="text-lg sm:text-xl font-bold text-emerald-400"></div>
+                                <div class="bg-slate-800/90 border border-slate-700 rounded-2xl p-4 text-xs sm:text-sm text-slate-200 leading-relaxed">
+                                    <span class="font-semibold text-amber-300 block mb-1">📖 Trích dẫn Giáo trình:</span>
+                                    <span id="fc-explanation"></span>
+                                </div>
+                            </div>
+                            <div class="text-center text-xs text-slate-400">Đã thuộc: <span id="fc-mastered-total">0</span> / 75 câu</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between gap-3">
+                    <button onclick="prevCard()" class="px-4 py-2.5 rounded-xl bg-white border border-slate-200 font-semibold text-sm">← Trước</button>
+                    <button onclick="toggleMastered()" id="btn-mark-mastered" class="px-5 py-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 font-semibold text-sm">✓ Đã thuộc</button>
+                    <button onclick="nextCard()" class="px-4 py-2.5 rounded-xl bg-red-700 text-white font-semibold text-sm">Tiếp →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TAB 3: THI THỬ TRẮC NGHIỆM ================= -->
+        <section id="view-quiz" class="hidden space-y-6">
+            <div id="quiz-setup" class="max-w-xl mx-auto bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm text-center space-y-5">
+                <div class="w-14 h-14 bg-red-50 text-red-700 rounded-2xl flex items-center justify-center mx-auto text-2xl">🎯</div>
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-900">Thi Thử Trắc Nghiệm</h2>
+                    <p class="text-sm text-slate-500 mt-1">Mô phỏng đề thi hết môn Triết học Mác - Lênin</p>
+                </div>
+
+                <div class="space-y-4 text-left">
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-100">
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-2">Phạm vi đề thi</label>
+                        <select id="quiz-chapter-select" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-sm font-semibold outline-none">
+                            <option value="all">Tổng hợp toàn bộ 3 Chương (75 câu)</option>
+                            <option value="Chương 1">Chỉ Chương 1: Khái luận Triết học (25 câu)</option>
+                            <option value="Chương 2">Chỉ Chương 2: Chủ nghĩa duy vật biện chứng (25 câu)</option>
+                            <option value="Chương 3">Chỉ Chương 3: Chủ nghĩa duy vật lịch sử (25 câu)</option>
+                        </select>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-100">
+                            <label class="block text-xs font-bold text-slate-500 uppercase mb-2">Số câu hỏi</label>
+                            <select id="quiz-count-select" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-sm font-semibold outline-none">
+                                <option value="20">20 câu ngẫu nhiên</option>
+                                <option value="40" selected>40 câu (Chuẩn đề thi ĐH)</option>
+                                <option value="all">Tất cả câu trong phạm vi</option>
+                            </select>
+                        </div>
+                        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-100">
+                            <label class="block text-xs font-bold text-slate-500 uppercase mb-2">Thời gian làm bài</label>
+                            <select id="quiz-time-select" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-sm font-semibold outline-none">
+                                <option value="0">Không giới hạn</option>
+                                <option value="15">15 phút</option>
+                                <option value="30" selected>30 phút</option>
+                                <option value="45">45 phút</option>
+                                <option value="60">60 phút</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-center gap-2 text-sm text-slate-600">
+                    <input type="checkbox" id="quiz-shuffle-options" checked class="rounded text-red-700">
+                    <label for="quiz-shuffle-options">Trộn ngẫu nhiên thứ tự câu hỏi</label>
+                </div>
+
+                <button onclick="startQuiz()" class="w-full bg-red-700 hover:bg-red-800 text-white py-3.5 rounded-2xl font-bold text-base shadow-lg shadow-red-100">
+                    Bắt đầu làm bài thi
+                </button>
+            </div>
+
+            <!-- Active Quiz -->
+            <div id="quiz-active" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div class="lg:col-span-8 bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm flex flex-col justify-between min-h-[400px]">
+                    <div>
+                        <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+                            <div class="flex items-center gap-2">
+                                <span id="quiz-q-number" class="text-sm font-bold text-red-700 bg-red-50 px-3 py-1 rounded-full">Câu 1</span>
+                                <span id="quiz-q-chapter" class="text-xs font-semibold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-full">Chương 1</span>
+                            </div>
+                            <button onclick="toggleFlagQuestion()" class="text-xs font-semibold text-slate-500 hover:text-amber-600 px-2.5 py-1 rounded-lg border border-slate-200">
+                                🚩 Đánh dấu
+                            </button>
+                        </div>
+                        <h3 id="quiz-q-text" class="text-base sm:text-lg font-bold text-slate-900 mt-5 mb-5 leading-relaxed"></h3>
+                        <div id="quiz-options-list" class="space-y-3"></div>
+                    </div>
+
+                    <div class="flex items-center justify-between pt-6 mt-6 border-t border-slate-100">
+                        <button onclick="navigateQuiz(-1)" id="btn-quiz-prev" class="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-700 font-semibold text-sm">← Trước</button>
+                        <button onclick="navigateQuiz(1)" id="btn-quiz-next" class="px-5 py-2.5 rounded-xl bg-red-700 text-white font-semibold text-sm">Tiếp theo →</button>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-4 space-y-5">
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex items-center justify-between">
+                        <div>
+                            <div class="text-xs font-bold text-slate-400 uppercase">Thời gian còn lại</div>
+                            <div id="quiz-timer" class="text-2xl font-mono font-bold text-slate-900 mt-0.5">30:00</div>
+                        </div>
+                        <button onclick="confirmSubmitQuiz()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2.5 rounded-xl text-sm font-bold">Nộp bài</button>
+                    </div>
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                        <div class="text-xs font-bold text-slate-400 uppercase mb-3">Danh sách câu hỏi</div>
+                        <div id="quiz-palette" class="grid grid-cols-5 gap-2 max-h-64 overflow-y-auto p-1"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quiz Result -->
+            <div id="quiz-result" class="hidden space-y-6">
+                <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm text-center max-w-3xl mx-auto">
+                    <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-red-50 text-red-700 font-extrabold text-2xl mb-4 border-4 border-red-100" id="result-score-circle">8.0</div>
+                    <h2 class="text-2xl font-bold text-slate-900">Hoàn thành bài thi!</h2>
+                    <p class="text-sm text-slate-500 mt-1" id="result-summary-text"></p>
+                    <div class="grid grid-cols-3 gap-3 max-w-md mx-auto my-6">
+                        <div class="bg-emerald-50 p-3 rounded-2xl"><div class="text-xl font-bold text-emerald-600" id="res-correct">0</div><div class="text-xs text-emerald-800">Câu đúng</div></div>
+                        <div class="bg-rose-50 p-3 rounded-2xl"><div class="text-xl font-bold text-rose-600" id="res-wrong">0</div><div class="text-xs text-rose-800">Câu sai</div></div>
+                        <div class="bg-slate-50 p-3 rounded-2xl"><div class="text-xl font-bold text-slate-700" id="res-time">00:00</div><div class="text-xs text-slate-500">Thời gian</div></div>
+                    </div>
+                    <button onclick="resetQuizToSetup()" class="px-5 py-2.5 rounded-xl bg-red-700 text-white font-semibold text-sm">Làm đề thi mới</button>
+                </div>
+                <div class="max-w-3xl mx-auto space-y-4">
+                    <h3 class="font-bold text-lg text-slate-800">Chi tiết bài làm & Trích dẫn trang Giáo trình</h3>
+                    <div id="result-review-list" class="space-y-3"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TAB 4: 18 CÂU HỎI TỰ LUẬN ================= -->
+        <section id="view-essay" class="hidden space-y-5">
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-lg font-bold text-slate-900">18 Câu Hỏi Ôn Tập Tự Luận Gốc Trong Giáo Trình</h2>
+                    <p class="text-xs text-slate-500 mt-0.5">Toàn bộ câu hỏi mục C cuối Chương 1 (5 câu), Chương 2 (6 câu) và Chương 3 (7 câu) kèm dàn ý chi tiết</p>
+                </div>
+                <select id="essay-chapter-filter" onchange="renderEssayList()" class="bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs sm:text-sm font-semibold outline-none">
+                    <option value="all">Tất cả 18 câu tự luận</option>
+                    <option value="Chương 1">Chương 1 (5 câu - Tr. 54)</option>
+                    <option value="Chương 2">Chương 2 (6 câu - Tr. 128)</option>
+                    <option value="Chương 3">Chương 3 (7 câu - Tr. 219)</option>
+                </select>
+            </div>
+            <div id="essay-list-container" class="space-y-4"></div>
+        </section>
+
+    </main>
+
+    <!-- Confirm Modal -->
+    <div id="confirm-modal" class="fixed inset-0 bg-slate-900/50 z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl space-y-4">
+            <h3 class="font-bold text-lg text-slate-900">Xác nhận nộp bài?</h3>
+            <p id="confirm-modal-text" class="text-sm text-slate-600"></p>
+            <div class="flex justify-end gap-2 pt-2">
+                <button onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100">Làm tiếp</button>
+                <button onclick="submitQuiz()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-emerald-600 text-white">Nộp bài ngay</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ================= NGÂN HÀNG 75 CÂU HỎI TRẮC NGHIỆM (25 CÂU / CHƯƠNG) =================
+        // Format: [chapter, question, [optA, optB, optC, optD], correctIndex, pageRef]
+        const RAW_MCQS = [
+            // --- CHƯƠNG 1 (25 CÂU) ---
+            ["Chương 1", "Triết học ra đời vào khoảng thời gian nào ở cả phương Đông và phương Tây?", ["Thế kỷ X - VIII TCN", "Thế kỷ VIII - VI TCN", "Thế kỷ V - III TCN", "Thế kỷ II - I TCN"], 1, "Tr. 8"],
+            ["Chương 1", "Ở Ấn Độ cổ đại, thuật ngữ nào dùng để chỉ triết học với nghĩa gốc là 'chiêm ngưỡng'?", ["Philosophia", "Dar'sana", "Triết học", "Metaphysics"], 1, "Tr. 11"],
+            ["Chương 1", "Ở Hy Lạp cổ đại, thuật ngữ 'philosophia' mang nghĩa gốc là gì?", ["Yêu mến sự thông thái", "Chiêm ngưỡng vũ trụ", "Truy tìm bản chất", "Nghệ thuật tranh luận"], 0, "Tr. 11"],
+            ["Chương 1", "Thuật ngữ 'Triết gia' (philosophos) đầu tiên xuất hiện ở nhà triết học nào?", ["Socrates", "Plato", "Heraclitus", "Aristotle"], 2, "Tr. 10"],
+            ["Chương 1", "Nguồn gốc xã hội dẫn đến sự ra đời của triết học là gì?", ["Con người biết sử dụng lửa", "Phân công lao động xã hội, xuất hiện giai cấp và lao động trí óc tách khỏi chân tay", "Sự ra đời của tôn giáo sơ khai", "Sự phát triển của nghệ thuật và kiến trúc"], 1, "Tr. 10"],
+            ["Chương 1", "Hạt nhân lý luận của thế giới quan là gì?", ["Tôn giáo", "Khoa học tự nhiên", "Triết học", "Đạo đức học"], 2, "Tr. 12 & 16"],
+            ["Chương 1", "Thành phần chủ yếu của thế giới quan bao gồm những yếu tố nào?", ["Tri thức, niềm tin và lý tưởng", "Cảm giác, tri giác và biểu tượng", "Tình cảm, ý chí và vô thức", "Khái niệm, phán đoán và suy lý"], 0, "Tr. 16"],
+            ["Chương 1", "Khái niệm 'Thế giới quan' (Weltanschauung) lần đầu tiên được nhà triết học nào sử dụng?", ["G.W.F. Hegel", "I. Kant (Cantơ)", "F. Schelling", "L. Feuerbach"], 1, "Tr. 15"],
+            ["Chương 1", "Ở Tây Âu thời trung cổ, khi quyền lực Giáo hội bao trùm, triết học trở thành gì?", ["Khoa học của mọi khoa học", "Nữ tì của thần học (triết học kinh viện)", "Triết học tự nhiên", "Triết học thực nghiệm"], 1, "Tr. 14"],
+            ["Chương 1", "Theo Ph. Ăngghen, vấn đề cơ bản lớn của mọi triết học là vấn đề gì?", ["Quan hệ giữa con người với tự nhiên", "Quan hệ giữa tư duy với tồn tại (ý thức và vật chất)", "Nguồn gốc của giai cấp và nhà nước", "Quy luật của tư duy lôgích"], 1, "Tr. 17-18"],
+            ["Chương 1", "Mặt thứ nhất của vấn đề cơ bản của triết học trả lời câu hỏi nào?", ["Con người có nhận thức được thế giới không?", "Giữa ý thức và vật chất cái nào có trước, cái nào quyết định?", "Thế giới vận động theo quy luật nào?", "Bản chất của con người là gì?"], 1, "Tr. 18"],
+            ["Chương 1", "Chủ nghĩa duy vật đã được thể hiện dưới ba hình thức cơ bản nào trong lịch sử?", ["Chất phác, siêu hình, biện chứng", "Tự phát, duy tâm, khoa học", "Cổ đại, trung cổ, cận đại", "Chủ quan, khách quan, nhị nguyên"], 0, "Tr. 18-19"],
+            ["Chương 1", "Học thuyết triết học giải thích thế giới bằng cả hai bản nguyên vật chất và tinh thần (điển hình là Descartes) gọi là gì?", ["Nhất nguyên luận", "Nhị nguyên luận", "Đa nguyên luận", "Hoài nghi luận"], 1, "Tr. 20"],
+            ["Chương 1", "Thuật ngữ 'Thuyết bất khả tri' (Agnosticism) được nhà khoa học nào đưa ra năm 1869?", ["D. Hume", "I. Kant", "T.H. Huxley (Hắcxli)", "E. Mach"], 2, "Tr. 21"],
+            ["Chương 1", "Trong thuyết bất khả tri của I. Kant, khái niệm nào chỉ thực tại nằm ngoài kinh nghiệm cảm giác mà con người không thể biết bản chất?", ["Ý niệm tuyệt đối", "Vật tự nó (Ding an sich)", "Phức hợp cảm giác", "Apeirôn"], 1, "Tr. 21"],
+            ["Chương 1", "Phương pháp tư duy nào nhìn thế giới như một cỗ máy khổng lồ với các bộ phận cô lập, tĩnh tại?", ["Phương pháp biện chứng", "Phương pháp siêu hình", "Phương pháp thực nghiệm", "Phương pháp quy nạp"], 1, "Tr. 19 & 22"],
+            ["Chương 1", "Ba hình thức lịch sử của phép biện chứng là gì?", ["Tự phát, duy tâm, duy vật", "Chất phác, siêu hình, hiện đại", "Cổ đại, phục hưng, khai sáng", "Khách quan, chủ quan, thực tiễn"], 0, "Tr. 23-24"],
+            ["Chương 1", "Đỉnh cao của phép biện chứng duy tâm được thể hiện trong triết học cổ điển Đức với đại biểu hoàn thiện là ai?", ["I. Kant", "G.W.F. Hegel (Hêghen)", "L. Feuerbach", "F. Schelling"], 1, "Tr. 23"],
+            ["Chương 1", "Triết học Mác ra đời vào thời gian nào?", ["Những năm 20 của thế kỷ XIX", "Những năm 40 của thế kỷ XIX", "Những năm 70 của thế kỷ XIX", "Đầu thế kỷ XX"], 1, "Tr. 24"],
+            ["Chương 1", "Nguồn gốc lý luận trực tiếp của triết học Mác là gì?", ["Kinh tế chính trị học cổ điển Anh", "Chủ nghĩa xã hội không tưởng Pháp", "Triết học cổ điển Đức (Hegel và Feuerbach)", "Triết học khai sáng Pháp"], 2, "Tr. 26"],
+            ["Chương 1", "Ba phát minh lớn của KHTN đầu thế kỷ XIX là tiền đề khoa học cho triết học Mác gồm?", ["Tia X, phóng xạ, điện tử", "Thuyết tương đối, lượng tử, di truyền", "Định luật bảo toàn và chuyển hóa năng lượng, thuyết tế bào, thuyết tiến hóa Darwin", "Vạn vật hấp dẫn, bảo toàn khối lượng, nguyên tử"], 2, "Tr. 28"],
+            ["Chương 1", "Tác phẩm nào của C. Mác (năm 1845) được Ph. Ăngghen đánh giá là văn kiện đầu tiên chứa đựng mầm mống thiên tài của thế giới quan mới?", ["Gia đình thần thánh", "Luận cương về Phoiơbắc", "Sự khốn cùng của triết học", "Nội chiến ở Pháp"], 1, "Tr. 32"],
+            ["Chương 1", "Tác phẩm nào đánh dấu sự hình thành chủ nghĩa Mác với tư cách một chỉnh thể ba bộ phận hợp thành (năm 1848)?", ["Hệ tư tưởng Đức", "Bản thảo kinh tế - triết học 1844", "Tuyên ngôn của Đảng Cộng sản", "Bộ Tư bản tập 1"], 2, "Tr. 33-34"],
+            ["Chương 1", "Tác phẩm nào của V.I. Lênin (năm 1908) đã khái quát thành tựu KHTN mới, phê phán chủ nghĩa Makhơ và đưa ra định nghĩa về vật chất?", ["Làm gì?", "Bút ký triết học", "Chủ nghĩa duy vật và chủ nghĩa kinh nghiệm phê phán", "Nhà nước và cách mạng"], 2, "Tr. 40"],
+            ["Chương 1", "Hai chức năng cơ bản nhất của triết học Mác - Lênin là gì?", ["Nhận thức và giáo dục", "Thế giới quan và phương pháp luận", "Dự báo và phê phán", "Giải thích và cải tạo"], 1, "Tr. 47"],
+
+            // --- CHƯƠNG 2 (25 CÂU) ---
+            ["Chương 2", "Nhà triết học Hy Lạp cổ đại nào cho rằng cơ sở đầu tiên của mọi vật là một dạng vật chất đơn nhất, vô định, vô hạn gọi là Apeirôn?", ["Thales", "Heraclitus", "Anaximander", "Democritos"], 2, "Tr. 56"],
+            ["Chương 2", "Bước tiến quan trọng của quan niệm duy vật thời cổ đại về vật chất là thuyết nguyên tử của hai nhà triết học nào?", ["Leucippus (Lơxíp) và Democritos (Đêmôcrít)", "Plato và Aristotle", "Socrates và Epicurus", "Thales và Anaximenes"], 0, "Tr. 56"],
+            ["Chương 2", "Phát minh vật lý nào năm 1897 của J.J. Thomson chứng tỏ nguyên tử không phải là phần tử nhỏ nhất bất biến?", ["Phát hiện ra tia X", "Phát hiện ra hiện tượng phóng xạ", "Phát hiện ra điện tử", "Thuyết tương đối hẹp"], 2, "Tr. 57"],
+            ["Chương 2", "Trong định nghĩa vật chất của V.I. Lênin, thuộc tính duy nhất của vật chất là gì?", ["Tồn tại có khối lượng", "Tồn tại với tư cách là thực tại khách quan, không lệ thuộc vào cảm giác", "Có thể nhìn thấy bằng mắt thường", "Có cấu tạo từ nguyên tử"], 1, "Tr. 59-60"],
+            ["Chương 2", "Theo chủ nghĩa duy vật biện chứng, phương thức tồn tại của vật chất là gì?", ["Không gian và thời gian", "Vận động", "Đứng im", "Sự phản ánh"], 1, "Tr. 62"],
+            ["Chương 2", "Ph. Ăngghen chia vận động của vật chất thành 5 hình thức cơ bản theo thứ tự từ thấp đến cao nào?", ["Vật lý, cơ học, hóa học, sinh học, xã hội", "Cơ học, vật lý, hóa học, sinh học, xã hội", "Cơ học, hóa học, vật lý, tâm lý, xã hội", "Vô cơ, hữu cơ, thực vật, động vật, con người"], 1, "Tr. 63"],
+            ["Chương 2", "Quan điểm quy mọi hình thức vận động phức tạp thành vận động cơ học đơn giản gọi là gì?", ["Chủ nghĩa duy năng", "Chủ nghĩa cơ giới", "Chủ nghĩa thực chứng", "Chủ nghĩa tương đối"], 1, "Tr. 64"],
+            ["Chương 2", "Theo chủ nghĩa duy vật biện chứng, đứng im có tính chất gì?", ["Tuyệt đối và vĩnh viễn", "Tương đối và tạm thời", "Không tồn tại trong thực tế", "Tách rời khỏi vận động"], 1, "Tr. 65"],
+            ["Chương 2", "Hình thức tồn tại của vật chất xét về mặt quảng tính, sự cùng tồn tại, trật tự, kết cấu gọi là gì?", ["Thời gian", "Không gian", "Vận động", "Phản ánh"], 1, "Tr. 65-66"],
+            ["Chương 2", "Thế giới thống nhất ở tính chất nào theo quan điểm của chủ nghĩa duy vật biện chứng?", ["Tính tồn tại nói chung", "Tính tinh thần", "Tính vật chất", "Tính ý niệm"], 2, "Tr. 67"],
+            ["Chương 2", "Nguồn gốc tự nhiên của ý thức bao gồm những yếu tố nào?", ["Bộ óc người và thế giới khách quan tác động lên bộ óc", "Lao động và ngôn ngữ", "Tri thức và tình cảm", "Tự ý thức và tiềm thức"], 0, "Tr. 70-71"],
+            ["Chương 2", "Nguồn gốc xã hội trực tiếp quyết định sự ra đời của ý thức là gì?", ["Bộ óc người phát triển", "Lao động và ngôn ngữ", "Hoạt động tâm lý động vật", "Sự tiến hóa sinh học"], 1, "Tr. 72-73"],
+            ["Chương 2", "Theo Ph. Ăngghen, cái gì là 'vỏ vật chất' của tư duy, là hiện thực trực tiếp của ý thức?", ["Công cụ lao động", "Ngôn ngữ", "Bộ óc người", "Chữ viết tượng hình"], 1, "Tr. 72"],
+            ["Chương 2", "Bản chất của ý thức theo chủ nghĩa duy vật biện chứng là gì?", ["Một dạng vật chất đặc biệt do óc tiết ra", "Hình ảnh chủ quan của thế giới khách quan, phản ánh tích cực, sáng tạo", "Thực thể tinh thần tồn tại độc lập bên ngoài con người", "Sự sao chép thụ động như soi gương"], 1, "Tr. 73-74"],
+            ["Chương 2", "Trong các lớp cấu trúc của ý thức, yếu tố nào là nội dung và phương thức tồn tại cơ bản nhất?", ["Tình cảm", "Tri thức", "Ý chí", "Vô thức"], 1, "Tr. 75"],
+            ["Chương 2", "Từ mối quan hệ biện chứng giữa vật chất và ý thức rút ra nguyên tắc phương pháp luận nào?", ["Tôn trọng tính khách quan kết hợp với phát huy tính năng động chủ quan", "Chỉ cần phát huy ý chí chủ quan", "Thụ động chờ đợi hoàn cảnh khách quan", "Tuyệt đối hóa tri thức sách vở"], 0, "Tr. 83"],
+            ["Chương 2", "Từ nguyên lý về mối liên hệ phổ biến rút ra nguyên tắc phương pháp luận cơ bản nào?", ["Nguyên tắc phát triển", "Nguyên tắc toàn diện và nguyên tắc lịch sử - cụ thể", "Nguyên tắc thực tiễn", "Nguyên tắc thống nhất"], 1, "Tr. 89-90"],
+            ["Chương 2", "Quan điểm xem xét nhiều mặt nhưng dàn trải, không thấy mặt bản chất, lắp ghép vô nguyên tắc các mối liên hệ trái ngược gọi là gì?", ["Thuật ngụy biện", "Chủ nghĩa chiết trung", "Chủ nghĩa giáo điều", "Chủ nghĩa kinh nghiệm"], 1, "Tr. 90"],
+            ["Chương 2", "Cặp phạm trù nào phản ánh những thuộc tính chỉ có ở một sự vật nhất định và những thuộc tính lặp lại ở nhiều sự vật?", ["Nguyên nhân và kết quả", "Cái riêng và cái chung (cái đơn nhất)", "Nội dung và hình thức", "Bản chất và hiện tượng"], 1, "Tr. 95"],
+            ["Chương 2", "Quy luật nào chỉ ra CÁCH THỨC chung nhất của sự vận động và phát triển?", ["Quy luật Lượng - Chất", "Quy luật Mâu thuẫn", "Quy luật Phủ định của phủ định", "Quy luật QHSX - LLSX"], 0, "Tr. 108"],
+            ["Chương 2", "Trong quy luật Lượng - Chất, giới hạn tồn tại của sự vật mà trong đó lượng đổi chưa dẫn đến chất đổi gọi là gì?", ["Điểm nút", "Độ", "Bước nhảy", "Thuộc tính cơ bản"], 1, "Tr. 109"],
+            ["Chương 2", "Quy luật nào là 'hạt nhân' của phép biện chứng duy vật, chỉ ra NGUỒN GỐC, ĐỘNG LỰC của sự phát triển?", ["Quy luật Lượng - Chất", "Quy luật thống nhất và đấu tranh của các mặt đối lập", "Quy luật phủ định của phủ định", "Quy luật giá trị"], 1, "Tr. 111"],
+            ["Chương 2", "Quy luật phủ định của phủ định chỉ ra khuynh hướng đi lên của sự phát triển diễn ra theo hình thức nào?", ["Đường thẳng tắp", "Vòng tròn khép kín", "Đường xoáy ốc", "Đường gấp khúc"], 2, "Tr. 114-115"],
+            ["Chương 2", "Ba hình thức cơ bản của hoạt động thực tiễn gồm?", ["Sản xuất vật chất, hoạt động chính trị - xã hội, thực nghiệm khoa học", "Học tập, nghiên cứu, lao động", "Cảm giác, tri giác, biểu tượng", "Khái niệm, phán đoán, suy lý"], 0, "Tr. 122"],
+            ["Chương 2", "Con đường biện chứng của sự nhận thức chân lý theo V.I. Lênin diễn ra như thế nào?", ["Từ tư duy trừu tượng đến trực quan sinh động và đến thực tiễn", "Từ trực quan sinh động đến tư duy trừu tượng, và từ tư duy trừu tượng đến thực tiễn", "Từ khái niệm đến cảm giác và đến lý luận", "Từ thực tiễn đến cảm giác và dừng lại ở tri giác"], 1, "Tr. 124"],
+
+            // --- CHƯƠNG 3 (25 CÂU) ---
+            ["Chương 3", "Sự sản xuất xã hội bao gồm ba phương diện không tách rời nhau nào?", ["Sản xuất công nghiệp, nông nghiệp, dịch vụ", "Sản xuất vật chất, sản xuất tinh thần và sản xuất ra bản thân con người", "Sản xuất tư liệu sản xuất, tư liệu tiêu dùng, sức lao động", "Kinh tế, chính trị, văn hóa"], 1, "Tr. 131"],
+            ["Chương 3", "Trong lực lượng sản xuất, nhân tố hàng đầu giữ vai trò quyết định là gì?", ["Công cụ lao động", "Đối tượng lao động", "Người lao động", "Phương tiện lao động"], 2, "Tr. 133"],
+            ["Chương 3", "Trong lực lượng sản xuất, yếu tố nào được coi là yếu tố động nhất, cách mạng nhất?", ["Người lao động", "Công cụ lao động", "Đối tượng lao động", "Khoa học quản lý"], 1, "Tr. 133"],
+            ["Chương 3", "Quan hệ sản xuất bao gồm ba mặt nào?", ["Sở hữu tư liệu sản xuất, tổ chức quản lý sản xuất, phân phối sản phẩm lao động", "Sản xuất, lưu thông, tiêu dùng", "Lực lượng sản xuất, cơ sở hạ tầng, kiến trúc thượng tầng", "Kinh tế, chính trị, tư tưởng"], 0, "Tr. 135"],
+            ["Chương 3", "Quy luật cơ bản nhất của sự vận động và phát triển xã hội là quy luật nào?", ["Quy luật đấu tranh giai cấp", "Quy luật quan hệ sản xuất phù hợp với trình độ phát triển của lực lượng sản xuất", "Quy luật cơ sở hạ tầng quyết định kiến trúc thượng tầng", "Quy luật tồn tại xã hội quyết định ý thức xã hội"], 1, "Tr. 135"],
+            ["Chương 3", "Cơ sở hạ tầng của một xã hội là gì?", ["Hệ thống đường sá, cầu cống, điện nước", "Toàn bộ những quan hệ sản xuất hợp thành cơ cấu kinh tế của xã hội đó", "Toàn bộ lực lượng sản xuất của xã hội", "Bộ máy nhà nước và pháp luật"], 1, "Tr. 138"],
+            ["Chương 3", "Bộ phận có quyền lực mạnh nhất trong kiến trúc thượng tầng của xã hội có đối kháng giai cấp là gì?", ["Đảng phái chính trị", "Giáo hội", "Nhà nước", "Các đoàn thể xã hội"], 2, "Tr. 139"],
+            ["Chương 3", "Theo V.I. Lênin, mối quan hệ giữa chính trị và kinh tế được biểu hiện như thế nào?", ["Kinh tế là biểu hiện tập trung của chính trị", "Chính trị là sự biểu hiện tập trung của kinh tế", "Chính trị hoàn toàn độc lập với kinh tế", "Chính trị quyết định hoàn toàn kinh tế"], 1, "Tr. 142-143"],
+            ["Chương 3", "Cấu trúc của một hình thái kinh tế - xã hội bao gồm ba yếu tố cơ bản nào?", ["Lực lượng sản xuất, quan hệ sản xuất (cơ sở hạ tầng) và kiến trúc thượng tầng", "Tồn tại xã hội, ý thức xã hội và con người", "Giai cấp, dân tộc và nhân loại", "Kinh tế, chính trị và văn hóa"], 0, "Tr. 143"],
+            ["Chương 3", "Theo C. Mác, sự phát triển của các hình thái kinh tế - xã hội là một quá trình như thế nào?", ["Quá trình lịch sử - tự nhiên", "Quá trình tuần hoàn khép kín", "Quá trình ngẫu nhiên chủ quan", "Quá trình chỉ đi theo một đường thẳng duy nhất"], 0, "Tr. 144"],
+            ["Chương 3", "Học giả người Mỹ nào đưa ra luận điểm sai lầm về 'Sự kết thúc của lịch sử' nhằm biện hộ cho chủ nghĩa tư bản?", ["Samuel P. Huntington", "Francis Fukuyama", "Alvin Toffler", "Edward Said"], 1, "Tr. 146"],
+            ["Chương 3", "Nguyên nhân sâu xa của sự xuất hiện giai cấp là gì?", ["Chiến tranh cướp bóc", "Sự phát triển của lực lượng sản xuất làm tăng năng suất lao động, xuất hiện 'của dư'", "Sự phân chia quyền lực chính trị", "Sự khác biệt về chủng tộc"], 1, "Tr. 152"],
+            ["Chương 3", "Nguyên nhân trực tiếp đưa tới sự ra đời của giai cấp trong lịch sử là gì?", ["Sự phát triển của phân công lao động", "Xã hội xuất hiện chế độ tư hữu về tư liệu sản xuất", "Sự ra đời của nhà nước", "Sự xuất hiện của tiền tệ"], 1, "Tr. 152"],
+            ["Chương 3", "Ba hình thức đấu tranh cơ bản của giai cấp vô sản khi chưa có chính quyền là gì?", ["Đấu tranh kinh tế, đấu tranh chính trị, đấu tranh tư tưởng", "Đấu tranh vũ trang, đấu tranh ngoại giao, đấu tranh nghị trường", "Bãi công, biểu tình, khởi nghĩa", "Cải cách, đảo chính, cách mạng"], 0, "Tr. 157"],
+            ["Chương 3", "Hình thức đấu tranh cao nhất, có ý nghĩa quyết định thắng lợi của giai cấp vô sản là gì?", ["Đấu tranh kinh tế", "Đấu tranh chính trị", "Đấu tranh tư tưởng", "Đấu tranh văn hóa"], 1, "Tr. 158"],
+            ["Chương 3", "Thứ tự phát triển của các hình thức cộng đồng người từ thấp đến cao trong lịch sử là gì?", ["Thị tộc → Bộ lạc → Bộ tộc → Dân tộc", "Bộ lạc → Thị tộc → Bộ tộc → Dân tộc", "Thị tộc → Bộ tộc → Bộ lạc → Dân tộc", "Bộ tộc → Bộ lạc → Thị tộc → Dân tộc"], 0, "Tr. 162-163"],
+            ["Chương 3", "Đặc trưng nào của dân tộc giúp phân biệt dân tộc - quốc gia (nation) với dân tộc - tộc người (ethnie)?", ["Có ngôn ngữ riêng", "Có văn hóa truyền thống", "Có một nhà nước và pháp luật thống nhất", "Có tâm lý tính cách riêng"], 2, "Tr. 166-167"],
+            ["Chương 3", "Nguyên nhân trực tiếp dẫn tới sự xuất hiện của Nhà nước là gì?", ["Nhu cầu trị thủy và làm thủy lợi", "Mâu thuẫn giai cấp trong xã hội gay gắt không thể điều hòa được", "Sự phát triển của thương mại", "Sự thỏa thuận của mọi công dân"], 1, "Tr. 174"],
+            ["Chương 3", "Trong lịch sử xã hội có giai cấp đã từng tồn tại bốn kiểu nhà nước nào?", ["Chủ nô quý tộc, phong kiến, tư sản, vô sản", "Quân chủ, cộng hòa, liên bang, tập quyền", "Chiếm hữu nô lệ, thuộc địa, tư bản, xã hội chủ nghĩa", "Cổ đại, trung cổ, cận đại, hiện đại"], 0, "Tr. 178"],
+            ["Chương 3", "V.I. Lênin chỉ ra ba dấu hiệu khách quan của tình thế cách mạng trong tác phẩm nào?", ["Nhà nước và cách mạng", "Sự phá sản của Quốc tế II", "Sáng kiến vĩ đại", "Làm gì?"], 1, "Tr. 184"],
+            ["Chương 3", "Trong các yếu tố cấu thành tồn tại xã hội, yếu tố nào giữ vai trò cơ bản nhất?", ["Điều kiện tự nhiên, hoàn cảnh địa lý", "Dân số và mật độ dân số", "Phương thức sản xuất vật chất", "Môi trường sinh thái"], 2, "Tr. 188"],
+            ["Chương 3", "Xét về trình độ phản ánh, ý thức xã hội bao gồm hai cấp độ nào?", ["Tâm lý xã hội và hệ tư tưởng xã hội", "Ý thức cá nhân và ý thức tập thể", "Ý thức chính trị và ý thức pháp quyền", "Tình cảm và lý trí"], 0, "Tr. 189"],
+            ["Chương 3", "Biểu hiện nào KHÔNG thuộc tính độc lập tương đối của ý thức xã hội?", ["Thường lạc hậu hơn tồn tại xã hội", "Có thể vượt trước tồn tại xã hội", "Luôn thay đổi tức thì cùng lúc với tồn tại xã hội", "Có tính kế thừa và tác động trở lại tồn tại xã hội"], 2, "Tr. 198-200"],
+            ["Chương 3", "Trong tác phẩm 'Luận cương về Phoiơbắc', C. Mác khẳng định bản chất con người là gì?", ["Một động vật chính trị", "Trong tính hiện thực của nó, bản chất con người là tổng hòa những quan hệ xã hội", "Một thực thể sinh học thuần túy", "Sản phẩm của ý niệm tuyệt đối"], 1, "Tr. 204"],
+            ["Chương 3", "Theo quan điểm của chủ nghĩa Mác - Lênin, lực lượng nào là chủ thể sáng tạo chân chính, quyết định sự phát triển của lịch sử?", ["Các bậc vua chúa, vĩ nhân", "Tầng lớp trí thức tinh hoa", "Quần chúng nhân dân", "Các nhà truyền giáo"], 2, "Tr. 212-213"]
+        ];
+
+        const questionBank = RAW_MCQS.map((item, idx) => ({
+            id: 'q_' + idx,
+            chapter: item[0],
+            question: item[1],
+            options: item[2].map((txt, i) => ({ letter: ['A', 'B', 'C', 'D'][i], text: txt })),
+            correctIdx: item[3],
+            explanation: `Giáo trình Triết học Mác - Lênin (${item[4]}).`
+        }));
+
+        // ================= 18 CÂU HỎI TỰ LUẬN GỐC TRONG GIÁO TRÌNH =================
+        const ESSAY_QUESTIONS = [
+            { id: 'e1_1', chapter: 'Chương 1', page: 'Tr. 8 - 22', q: 'Câu 1 (Chương 1): Triết học và vấn đề cơ bản của triết học.', ans: '1. Khái lược về triết học: Nguồn gốc nhận thức (tư duy trừu tượng) & nguồn gốc xã hội (phân công lao động, giai cấp, trí thức). Khái niệm: Hệ thống quan điểm lý luận chung nhất về thế giới và vị trí con người; khoa học về quy luật vận động chung nhất của tự nhiên, xã hội, tư duy. Triết học là hạt nhân lý luận của thế giới quan.\n2. Vấn đề cơ bản của triết học: Quan hệ giữa tư duy và tồn tại (vật chất và ý thức). Mặt 1 (Bản thể luận) chia thành Chủ nghĩa duy vật (chất phác, siêu hình, biện chứng) và Chủ nghĩa duy tâm (chủ quan, khách quan), cùng Nhị nguyên luận. Mặt 2 (Nhận thức luận) chia thành Thuyết khả tri, Thuyết bất khả tri (Hume, Kant) và Hoài nghi luận.' },
+            { id: 'e1_2', chapter: 'Chương 1', page: 'Tr. 24 - 29', q: 'Câu 2 (Chương 1): Những tiền đề của sự ra đời triết học Mác - Lênin.', ans: '1. Điều kiện kinh tế - xã hội (những năm 40 TK XIX): PTSX TBCN củng cố nhờ cách mạng công nghiệp; giai cấp vô sản xuất hiện độc lập trên vũ đài lịch sử (Lyon, Hiến chương Anh, Xilêdi Đức).\n2. Nguồn gốc lý luận: Triết học cổ điển Đức (trực tiếp là phép biện chứng Hegel & CNDV Feuerbach); Kinh tế chính trị cổ điển Anh (A. Smith, D. Ricardo); CNXH không tưởng Pháp (Saint Simon, Fourier).\n3. Tiền đề KHTN: Định luật bảo toàn và chuyển hóa năng lượng, Thuyết tế bào, Thuyết tiến hóa Darwin.\n4. Nhân tố chủ quan: Thiên tài, hoạt động thực tiễn và lập trường giai cấp công nhân của C. Mác và Ph. Ăngghen.' },
+            { id: 'e1_3', chapter: 'Chương 1', page: 'Tr. 35 - 45', q: 'Câu 3 (Chương 1): Thực chất và ý nghĩa cuộc cách mạng trong triết học do C. Mác và Ph. Ăngghen thực hiện. Những nội dung chủ yếu V.I. Lênin bổ sung và phát triển triết học Mác.', ans: '1. Thực chất cuộc cách mạng của Mác & Ăngghen: Thống nhất hữu cơ CNDV và phép biện chứng tạo ra CNDV biện chứng; mở rộng sang lịch sử xã hội tạo ra CNDV lịch sử; thống nhất lý luận với thực tiễn ("cải tạo thế giới"); công khai tính đảng và tính khoa học; chấm dứt quan niệm "khoa học của mọi khoa học".\n2. Nội dung chủ yếu V.I. Lênin bổ sung, phát triển: Tổng kết thành tựu vật lý cuối TK XIX - đầu TK XX, chống chủ nghĩa Makhơ, đưa ra định nghĩa kinh điển về vật chất (CNDV và chủ nghĩa kinh nghiệm phê phán, 1908); phát triển phép biện chứng (Bút ký triết học); phát triển lý luận nhà nước, chuyên chính vô sản và thời kỳ quá độ lên CNXH.' },
+            { id: 'e1_4', chapter: 'Chương 1', page: 'Tr. 45 - 48', q: 'Câu 4 (Chương 1): Đối tượng và chức năng của triết học Mác - Lênin.', ans: '1. Đối tượng: Giải quyết mối quan hệ giữa vật chất và ý thức trên lập trường duy vật biện chứng; nghiên cứu những quy luật vận động, phát triển chung nhất của tự nhiên, xã hội và tư duy; phân biệt rõ với đối tượng của các khoa học cụ thể.\n2. Hai chức năng cơ bản: Chức năng thế giới quan (đem lại thế giới quan duy vật biện chứng, định hướng nhận thức và hành động) và chức năng phương pháp luận chung nhất (trang bị hệ thống nguyên tắc, khái niệm, phạm trù, quy luật).' },
+            { id: 'e1_5', chapter: 'Chương 1', page: 'Tr. 48 - 54', q: 'Câu 5 (Chương 1): Vai trò của triết học Mác - Lênin trong đời sống xã hội và trong thời đại ngày nay.', ans: '1. Là thế giới quan, phương pháp luận khoa học và cách mạng cho con người trong nhận thức và thực tiễn (tránh mò mẫm tùy tiện hoặc giáo điều máy móc).\n2. Là cơ sở phân tích xu hướng phát triển xã hội trong điều kiện cách mạng KH&CN hiện đại, kinh tế tri thức và toàn cầu hóa.\n3. Là cơ sở lý luận khoa học của công cuộc xây dựng CNXH và sự nghiệp đổi mới ở Việt Nam (mở đường đổi mới tư duy lý luận, xây dựng kinh tế thị trường định hướng XHCN).' },
+            { id: 'e2_1', chapter: 'Chương 2', page: 'Tr. 58 - 78', q: 'Câu 1 (Chương 2): Quan điểm của triết học Mác - Lênin về vật chất, ý thức. Ý nghĩa phương pháp luận.', ans: '1. Vật chất: Định nghĩa của Lênin (thực tại khách quan tồn tại ngoài cảm giác và được cảm giác phản ánh). Phương thức tồn tại là vận động (5 hình thức); đứng im là tương đối; không gian, thời gian là hình thức tồn tại khách quan; thế giới thống nhất ở tính vật chất.\n2. Ý thức: Nguồn gốc tự nhiên (bộ óc + thế giới khách quan) và nguồn gốc xã hội quyết định trực tiếp (lao động, ngôn ngữ). Bản chất: hình ảnh chủ quan của thế giới khách quan, phản ánh tích cực, sáng tạo. Kết cấu: tri thức (cốt lõi), tình cảm, ý chí.\n3. Ý nghĩa PPL: Xuất phát từ thực tế khách quan, tôn trọng quy luật khách quan; phát huy tính năng động chủ quan.' },
+            { id: 'e2_2', chapter: 'Chương 2', page: 'Tr. 79 - 83', q: 'Câu 2 (Chương 2): Mối quan hệ biện chứng giữa vật chất và ý thức. Ý nghĩa phương pháp luận.', ans: '1. Vật chất quyết định ý thức: Quyết định nguồn gốc, nội dung, bản chất và sự vận động, biến đổi của ý thức.\n2. Ý thức có tính độc lập tương đối và tác động trở lại vật chất: Thông qua hoạt động thực tiễn của con người; phản ánh đúng sẽ thúc đẩy, phản ánh sai sẽ kìm hãm sự phát triển.\n3. Ý nghĩa PPL: Tôn trọng tính khách quan kết hợp phát huy tính năng động chủ quan; chống bệnh chủ quan duy ý chí và thái độ thụ động, ỷ lại.' },
+            { id: 'e2_3', chapter: 'Chương 2', page: 'Tr. 86 - 93', q: 'Câu 3 (Chương 2): Nội dung hai nguyên lý của phép biện chứng duy vật. Ý nghĩa phương pháp luận.', ans: '1. Nguyên lý về mối liên hệ phổ biến: Sự vật tồn tại trong mối liên hệ qua lại, quy định, chuyển hóa lẫn nhau (tính khách quan, phổ biến, đa dạng). Ý nghĩa: Nguyên tắc toàn diện (tránh phiến diện, ngụy biện, chiết trung) và nguyên tắc lịch sử - cụ thể.\n2. Nguyên lý về sự phát triển: Quá trình vận động đi lên từ thấp đến cao theo đường xoáy ốc (tính khách quan, phổ biến, kế thừa, đa dạng). Ý nghĩa: Nguyên tắc phát triển (ủng hộ cái mới, chống bảo thủ trì trệ).' },
+            { id: 'e2_4', chapter: 'Chương 2', page: 'Tr. 106 - 116', q: 'Câu 4 (Chương 2): Nội dung các quy luật cơ bản của phép biện chứng duy vật. Ý nghĩa phương pháp luận.', ans: '1. Quy luật Lượng - Chất (Cách thức phát triển): Lượng đổi trong giới hạn Độ đạt tới Điểm nút thực hiện Bước nhảy làm chất mới ra đời. Ý nghĩa: Kiên trì tích lũy lượng; chống nôn nóng tả khuynh và bảo thủ hữu khuynh.\n2. Quy luật Mâu thuẫn (Hạt nhân - Nguồn gốc, động lực): Thống nhất (tương đối) và đấu tranh (tuyệt đối) giữa các mặt đối lập. Ý nghĩa: Phân tích cụ thể mâu thuẫn, giải quyết bằng đấu tranh chứ không điều hòa.\n3. Quy luật Phủ định của phủ định (Khuynh hướng & Hình thức): Phát triển đi lên theo đường xoáy ốc có tính kế thừa biện chứng.' },
+            { id: 'e2_5', chapter: 'Chương 2', page: 'Tr. 93 - 106', q: 'Câu 5 (Chương 2): Nội dung các cặp phạm trù cơ bản của phép biện chứng duy vật. Ý nghĩa phương pháp luận.', ans: 'Trình bày khái niệm, mối quan hệ biện chứng và ý nghĩa PPL của 6 cặp phạm trù:\n1. Cái riêng và Cái chung (cái đơn nhất)\n2. Nguyên nhân và Kết quả\n3. Tất nhiên và Ngẫu nhiên\n4. Nội dung và Hình thức\n5. Bản chất và Hiện tượng\n6. Khả năng và Hiện thực' },
+            { id: 'e2_6', chapter: 'Chương 2', page: 'Tr. 119 - 128', q: 'Câu 6 (Chương 2): Bản chất của nhận thức; vai trò của thực tiễn đối với nhận thức; nguyên tắc thống nhất giữa lý luận và thực tiễn.', ans: '1. Bản chất nhận thức: Phản ánh tích cực, sáng tạo hiện thực khách quan vào bộ óc người trên cơ sở thực tiễn (từ trực quan sinh động đến tư duy trừu tượng và đến thực tiễn).\n2. Thực tiễn (3 hình thức: sản xuất vật chất, chính trị - xã hội, thực nghiệm khoa học) là cơ sở, động lực, mục đích của nhận thức và là tiêu chuẩn khách quan duy nhất kiểm tra chân lý.\n3. Nguyên tắc thống nhất lý luận và thực tiễn: Chống bệnh kinh nghiệm chủ nghĩa và bệnh giáo điều.' },
+            { id: 'e3_1', chapter: 'Chương 3', page: 'Tr. 130 - 148', q: 'Câu 1 (Chương 3): Nội dung cơ bản của học thuyết hình thái kinh tế - xã hội; ý nghĩa phương pháp luận đối với sự nghiệp đổi mới ở Việt Nam.', ans: '1. Nội dung: Sản xuất vật chất là cơ sở tồn tại xã hội; quy luật QHSX phù hợp trình độ LLSX; biện chứng CSHT và KTTT; sự phát triển hình thái KT-XH là quá trình lịch sử - tự nhiên (gồm cả tuần tự và "bỏ qua").\n2. Ý nghĩa ở Việt Nam: Cơ sở khoa học của con đường quá độ lên CNXH bỏ qua chế độ TBCN; phát triển LLSX (CNH-HĐH) gắn với xây dựng kinh tế thị trường định hướng XHCN; đổi mới kinh tế là trung tâm đồng thời đổi mới chính trị từng bước vững chắc.' },
+            { id: 'e3_2', chapter: 'Chương 3', page: 'Tr. 148 - 162', q: 'Câu 2 (Chương 3): Quan điểm của triết học Mác - Lênin về giai cấp và đấu tranh giai cấp; ý nghĩa phương pháp luận trong nhận thức thực tiễn đấu tranh giai cấp ở Việt Nam và trên thế giới.', ans: '1. Giai cấp (Định nghĩa của Lênin): Khác nhau về địa vị trong hệ thống sản xuất, quan hệ sở hữu TLSX (quyết định nhất), tổ chức lao động và phân phối. Nguồn gốc trực tiếp là chế độ tư hữu TLSX.\n2. Đấu tranh giai cấp: Động lực trực tiếp của lịch sử xã hội có giai cấp (3 hình thức của vô sản: kinh tế, chính trị - cao nhất, tư tưởng).\n3. Thực tiễn Việt Nam thời kỳ quá độ: Thực hiện thắng lợi CNH-HĐH, giữ vững định hướng XHCN, đấu tranh chống "diễn biến hòa bình", "tự diễn biến", "tự chuyển hóa".' },
+            { id: 'e3_3', chapter: 'Chương 3', page: 'Tr. 172 - 181', q: 'Câu 3 (Chương 3): Quan điểm của triết học Mác - Lênin về nhà nước; sự vận dụng của Đảng Cộng sản Việt Nam trong xây dựng Nhà nước Việt Nam.', ans: '1. Quan điểm Mác - Lênin: Ra đời trực tiếp do mâu thuẫn giai cấp không thể điều hòa; bản chất là bộ máy trấn áp của giai cấp thống trị kinh tế. Có 3 đặc trưng (lãnh thổ, cưỡng chế chuyên nghiệp, thuế khóa), chức năng (thống trị chính trị & xã hội; đối nội & đối ngoại) và 4 kiểu nhà nước (chủ nô, phong kiến, tư sản, vô sản).\n2. Vận dụng ở Việt Nam: Xây dựng Nhà nước pháp quyền XHCN của nhân dân, do nhân dân, vì nhân dân dưới sự lãnh đạo của Đảng; kiểm soát quyền lực lập pháp, hành pháp, tư pháp.' },
+            { id: 'e3_4', chapter: 'Chương 3', page: 'Tr. 181 - 188', q: 'Câu 4 (Chương 3): Quan điểm của triết học Mác - Lênin về cách mạng xã hội, phương pháp cách mạng xã hội. Sự vận dụng của Đảng Cộng sản Việt Nam trong cách mạng Việt Nam.', ans: '1. Cách mạng xã hội: Thay đổi căn bản về chất hình thái KT-XH. Bùng nổ khi có tình thế cách mạng (khách quan), nhân tố chủ quan và chọn đúng thời cơ cách mạng.\n2. Phương pháp: Cách mạng bạo lực (phổ biến) và phương pháp hòa bình (khi đủ điều kiện đặc biệt).\n3. Vận dụng ở Việt Nam: Nắm bắt thời cơ Cách mạng Tháng Tám 1945, kháng chiến chống Pháp, chống Mỹ; hiện nay đẩy mạnh đổi mới toàn diện gắn với bảo vệ Tổ quốc.' },
+            { id: 'e3_5', chapter: 'Chương 3', page: 'Tr. 162 - 172', q: 'Câu 5 (Chương 3): Quan điểm của triết học Mác - Lênin về dân tộc; quan hệ giai cấp - dân tộc - nhân loại; ý nghĩa phương pháp luận đối với cách mạng Việt Nam.', ans: '1. Dân tộc: Cộng đồng người phát triển qua Thị tộc → Bộ lạc → Bộ tộc → Dân tộc. 5 đặc trưng của dân tộc: lãnh thổ, ngôn ngữ, kinh tế, văn hóa - tâm lý, nhà nước và pháp luật thống nhất. Dân tộc Việt Nam hình thành sớm từ nhu cầu dựng nước và giữ nước.\n2. Quan hệ Giai cấp - Dân tộc - Nhân loại: Giai cấp quyết định tính chất dân tộc; giải phóng dân tộc là tiền đề giải phóng giai cấp; lợi ích nhân loại gắn bó với giai cấp và dân tộc.\n3. Ý nghĩa: Kiên định độc lập dân tộc gắn liền với CNXH, phát huy đại đoàn kết toàn dân tộc.' },
+            { id: 'e3_6', chapter: 'Chương 3', page: 'Tr. 200 - 219', q: 'Câu 6 (Chương 3): Quan điểm của triết học Mác - Lênin về con người; ý nghĩa trong sự nghiệp đổi mới ở Việt Nam hiện nay.', ans: '1. Quan điểm Mác - Lênin: Con người là thực thể sinh học - xã hội; bản chất con người là tổng hòa những quan hệ xã hội; con người vừa là chủ thể vừa là sản phẩm của lịch sử. Giải phóng con người gắn với xóa bỏ tư hữu, khắc phục tha hóa lao động. Quần chúng nhân dân là chủ thể sáng tạo chân chính quyết định lịch sử; lãnh tụ dẫn dắt phong trào.\n2. Ý nghĩa ở Việt Nam: Con người vừa là mục tiêu, vừa là động lực của sự nghiệp đổi mới; phát triển con người toàn diện cả đức và tài.' },
+            { id: 'e3_7', chapter: 'Chương 3', page: 'Tr. 188 - 200', q: 'Câu 7 (Chương 3): Quan điểm của triết học Mác - Lênin về ý thức xã hội. Ý nghĩa trong sự nghiệp đổi mới ở Việt Nam hiện nay.', ans: '1. Tồn tại xã hội (PTSX vật chất cơ bản nhất) quyết định ý thức xã hội (tâm lý xã hội & hệ tư tưởng; 7 hình thái ý thức xã hội).\n2. Tính độc lập tương đối của YTXH: Thường lạc hậu hơn TTXH; có thể vượt trước TTXH; có tính kế thừa; tác động qua lại giữa các hình thái YTXH; tác động trở lại TTXH.\n3. Ý nghĩa ở Việt Nam: Phát triển kinh tế đi đôi với xây dựng nền văn hóa Việt Nam tiên tiến, đậm đà bản sắc dân tộc; xóa bỏ tàn dư tư tưởng lạc hậu.' }
+        ];
+
+        // ================= STATE & LOGIC =================
+        let filteredStudyBank = [...questionBank];
+        let masteredIds = new Set();
+        let currentCardIdx = 0;
+        let isCardFlipped = false;
+
+        let quizQuestions = [];
+        let userAnswers = {};
+        let flaggedQuestions = new Set();
+        let currentQuizIdx = 0;
+        let timerInterval = null;
+        let secondsRemaining = 0;
+        let secondsElapsed = 0;
+
+        window.onload = function() {
+            applyStudyFilter();
+            renderEssayList();
+        };
+
+        function switchTab(tabName) {
+            ['outline', 'study', 'quiz', 'essay'].forEach(t => {
+                document.getElementById(`view-${t}`).classList.add('hidden');
+                const btn = document.getElementById(`tab-${t}`);
+                btn.classList.remove('bg-white', 'text-red-700', 'shadow-sm');
+                btn.classList.add('text-slate-600');
+            });
+            document.getElementById(`view-${tabName}`).classList.remove('hidden');
+            const active = document.getElementById(`tab-${tabName}`);
+            active.classList.add('bg-white', 'text-red-700', 'shadow-sm');
+            active.classList.remove('text-slate-600');
+        }
+
+        // Study MCQ
+        function applyStudyFilter() {
+            const chap = document.getElementById('study-chapter-filter').value;
+            filteredStudyBank = chap === 'all' ? [...questionBank] : questionBank.filter(q => q.chapter === chap);
+            currentCardIdx = 0;
+            renderStudyList();
+            renderFlashcard();
+        }
+
+        function setStudyMode(mode) {
+            const isList = mode === 'list';
+            document.getElementById('btn-mode-list').className = isList ? 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-red-700 shadow-sm' : 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600';
+            document.getElementById('btn-mode-flashcard').className = !isList ? 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-red-700 shadow-sm' : 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600';
+            document.getElementById('study-list-container').classList.toggle('hidden', !isList);
+            document.getElementById('study-flashcard-container').classList.toggle('hidden', isList);
+        }
+
+        function renderStudyList() {
+            const kw = document.getElementById('study-search').value.toLowerCase();
+            const hide = document.getElementById('toggle-hide-answers').checked;
+            const filtered = filteredStudyBank.filter(q => q.question.toLowerCase().includes(kw) || q.options.some(o => o.text.toLowerCase().includes(kw)));
+            document.getElementById('study-list-items').innerHTML = filtered.map((q, idx) => `
+                <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-red-700 bg-red-50 px-2.5 py-0.5 rounded">${q.chapter}</span>
+                        <span class="text-xs text-slate-400">${q.explanation}</span>
+                    </div>
+                    <div class="font-bold text-slate-900 text-sm sm:text-base">Câu ${idx + 1}: ${q.question}</div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        ${q.options.map((o, oi) => {
+                            const ok = oi === q.correctIdx && !hide;
+                            return `<div class="p-2.5 rounded-xl border text-xs sm:text-sm ${ok ? 'bg-emerald-50 border-emerald-300 text-emerald-900 font-semibold' : 'bg-slate-50 border-slate-100'}">${o.letter}. ${o.text} ${ok ? '✅' : ''}</div>`;
+                        }).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderFlashcard() {
+            if (!filteredStudyBank.length) return;
+            const item = filteredStudyBank[currentCardIdx];
+            isCardFlipped = false;
+            document.getElementById('flashcard-inner').classList.remove('rotate-y-180');
+            document.getElementById('fc-counter').textContent = `Thẻ ${currentCardIdx + 1} / ${filteredStudyBank.length}`;
+            document.getElementById('fc-chapter-tag').textContent = item.chapter;
+            document.getElementById('fc-progress-bar').style.width = `${((currentCardIdx + 1) / filteredStudyBank.length) * 100}%`;
+            document.getElementById('fc-mastered-total').textContent = masteredIds.size;
+
+            const isM = masteredIds.has(item.id);
+            document.getElementById('fc-status-badge').textContent = isM ? '✓ Đã thuộc' : 'Đang ôn';
+            document.getElementById('btn-mark-mastered').textContent = isM ? '★ Bỏ đánh dấu' : '✓ Đã thuộc';
+
+            document.getElementById('fc-question').textContent = item.question;
+            document.getElementById('fc-options').innerHTML = item.options.map(o => `<div class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-100"><strong>${o.letter}.</strong> ${o.text}</div>`).join('');
+            const c = item.options[item.correctIdx];
+            document.getElementById('fc-answer').textContent = `${c.letter}. ${c.text}`;
+            document.getElementById('fc-explanation').textContent = item.explanation;
+        }
+
+        function flipCard() { isCardFlipped = !isCardFlipped; document.getElementById('flashcard-inner').classList.toggle('rotate-y-180', isCardFlipped); }
+        function nextCard() { currentCardIdx = (currentCardIdx + 1) % filteredStudyBank.length; renderFlashcard(); }
+        function prevCard() { currentCardIdx = (currentCardIdx - 1 + filteredStudyBank.length) % filteredStudyBank.length; renderFlashcard(); }
+        function toggleMastered() {
+            const id = filteredStudyBank[currentCardIdx].id;
+            masteredIds.has(id) ? masteredIds.delete(id) : masteredIds.add(id);
+            renderFlashcard();
+        }
+
+        // Quiz
+        function startChapterQuiz(chapName) {
+            switchTab('quiz');
+            resetQuizToSetup();
+            document.getElementById('quiz-chapter-select').value = chapName;
+            document.getElementById('quiz-count-select').value = 'all';
+            startQuiz();
+        }
+
+        function startQuiz() {
+            const chap = document.getElementById('quiz-chapter-select').value;
+            const cnt = document.getElementById('quiz-count-select').value;
+            const mins = parseInt(document.getElementById('quiz-time-select').value, 10);
+            const shuffle = document.getElementById('quiz-shuffle-options').checked;
+
+            let pool = chap === 'all' ? [...questionBank] : questionBank.filter(q => q.chapter === chap);
+            if (shuffle) pool.sort(() => Math.random() - 0.5);
+            if (cnt !== 'all') pool = pool.slice(0, parseInt(cnt, 10));
+
+            quizQuestions = pool;
+            userAnswers = {};
+            flaggedQuestions.clear();
+            currentQuizIdx = 0;
+            secondsElapsed = 0;
+
+            document.getElementById('quiz-setup').classList.add('hidden');
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-active').classList.remove('hidden');
+
+            clearInterval(timerInterval);
+            const timerEl = document.getElementById('quiz-timer');
+            if (mins > 0) {
+                secondsRemaining = mins * 60;
+                updateTimerDisplay();
+                timerInterval = setInterval(() => {
+                    secondsRemaining--; secondsElapsed++;
+                    updateTimerDisplay();
+                    if (secondsRemaining <= 0) { clearInterval(timerInterval); submitQuiz(); }
+                }, 1000);
+            } else {
+                timerEl.textContent = 'Tự do';
+                timerInterval = setInterval(() => { secondsElapsed++; }, 1000);
+            }
+            renderQuizQuestion();
+            renderQuizPalette();
+        }
+
+        function updateTimerDisplay() {
+            const m = Math.floor(secondsRemaining / 60).toString().padStart(2, '0');
+            const s = (secondsRemaining % 60).toString().padStart(2, '0');
+            const el = document.getElementById('quiz-timer');
+            el.textContent = `${m}:${s}`;
+            el.classList.toggle('text-rose-600', secondsRemaining < 60);
+        }
+
+        function renderQuizQuestion() {
+            const q = quizQuestions[currentQuizIdx];
+            document.getElementById('quiz-q-number').textContent = `Câu ${currentQuizIdx + 1} / ${quizQuestions.length}`;
+            document.getElementById('quiz-q-chapter').textContent = q.chapter;
+            document.getElementById('quiz-q-text').textContent = q.question;
+
+            const sel = userAnswers[currentQuizIdx];
+            document.getElementById('quiz-options-list').innerHTML = q.options.map((o, i) => `
+                <div onclick="selectQuizOption(${i})" class="w-full text-left p-3.5 rounded-2xl border-2 transition-all flex items-center gap-3 cursor-pointer ${sel === i ? 'border-red-700 bg-red-50/60 font-semibold' : 'border-slate-200 hover:bg-slate-50'}">
+                    <span class="w-8 h-8 rounded-xl flex items-center justify-center text-sm font-bold shrink-0 ${sel === i ? 'bg-red-700 text-white' : 'bg-slate-100 text-slate-600'}">${o.letter}</span>
+                    <span class="text-sm sm:text-base">${o.text}</span>
+                </div>
+            `).join('');
+
+            document.getElementById('btn-quiz-prev').disabled = currentQuizIdx === 0;
+            const nextBtn = document.getElementById('btn-quiz-next');
+            if (currentQuizIdx === quizQuestions.length - 1) {
+                nextBtn.textContent = 'Nộp bài ✓';
+                nextBtn.onclick = confirmSubmitQuiz;
+            } else {
+                nextBtn.textContent = 'Tiếp theo →';
+                nextBtn.onclick = () => navigateQuiz(1);
+            }
+        }
+
+        function selectQuizOption(i) { userAnswers[currentQuizIdx] = i; renderQuizQuestion(); renderQuizPalette(); }
+        function toggleFlagQuestion() {
+            flaggedQuestions.has(currentQuizIdx) ? flaggedQuestions.delete(currentQuizIdx) : flaggedQuestions.add(currentQuizIdx);
+            renderQuizPalette();
+        }
+        function navigateQuiz(d) {
+            const n = currentQuizIdx + d;
+            if (n >= 0 && n < quizQuestions.length) { currentQuizIdx = n; renderQuizQuestion(); renderQuizPalette(); }
+        }
+        function renderQuizPalette() {
+            document.getElementById('quiz-palette').innerHTML = quizQuestions.map((_, i) => {
+                let cls = "h-9 rounded-lg text-xs font-bold border ";
+                if (flaggedQuestions.has(i)) cls += "bg-amber-400 text-amber-950 border-amber-500 ";
+                else if (userAnswers[i] !== undefined) cls += "bg-red-700 text-white border-red-700 ";
+                else cls += "bg-slate-50 text-slate-600 border-slate-200 ";
+                if (i === currentQuizIdx) cls += "ring-2 ring-slate-900 ";
+                return `<button onclick="currentQuizIdx=${i};renderQuizQuestion();renderQuizPalette()" class="${cls}">${i + 1}</button>`;
+            }).join('');
+        }
+
+        function confirmSubmitQuiz() {
+            document.getElementById('confirm-modal-text').textContent = `Bạn đã trả lời ${Object.keys(userAnswers).length}/${quizQuestions.length} câu. Xác nhận nộp bài?`;
+            document.getElementById('confirm-modal').classList.remove('hidden');
+            document.getElementById('confirm-modal').classList.add('flex');
+        }
+        function closeConfirmModal() {
+            document.getElementById('confirm-modal').classList.add('hidden');
+            document.getElementById('confirm-modal').classList.remove('flex');
+        }
+        function submitQuiz() {
+            closeConfirmModal();
+            clearInterval(timerInterval);
+            let ok = 0;
+            quizQuestions.forEach((q, i) => { if (userAnswers[i] === q.correctIdx) ok++; });
+            const total = quizQuestions.length;
+            document.getElementById('quiz-active').classList.add('hidden');
+            document.getElementById('quiz-result').classList.remove('hidden');
+            document.getElementById('result-score-circle').textContent = ((ok / total) * 10).toFixed(1);
+            document.getElementById('result-summary-text').textContent = `Đúng ${ok}/${total} câu hỏi`;
+            document.getElementById('res-correct').textContent = ok;
+            document.getElementById('res-wrong').textContent = total - ok;
+            document.getElementById('res-time').textContent = `${Math.floor(secondsElapsed/60).toString().padStart(2,'0')}:${(secondsElapsed%60).toString().padStart(2,'0')}`;
+
+            document.getElementById('result-review-list').innerHTML = quizQuestions.map((q, i) => {
+                const u = userAnswers[i];
+                const isOk = u === q.correctIdx;
+                return `
+                    <div class="bg-white rounded-2xl border ${isOk ? 'border-emerald-200' : 'border-rose-200'} p-4 sm:p-5 shadow-sm space-y-2">
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${isOk ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">Câu ${i + 1} (${q.chapter}): ${isOk ? 'Đúng' : 'Sai'}</span>
+                            <span class="text-xs text-slate-400">${q.explanation}</span>
+                        </div>
+                        <div class="font-bold text-slate-900 text-sm sm:text-base">${q.question}</div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                            ${q.options.map((o, oi) => `<div class="p-2 rounded-xl border text-xs sm:text-sm ${oi === q.correctIdx ? 'bg-emerald-50 border-emerald-300 font-semibold' : (oi === u ? 'bg-rose-50 border-rose-300' : 'bg-slate-50 border-slate-100')}">${o.letter}. ${o.text}</div>`).join('')}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+        function resetQuizToSetup() {
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-setup').classList.remove('hidden');
+        }
+
+        // Essay
+        function renderEssayList() {
+            const chap = document.getElementById('essay-chapter-filter').value;
+            const list = chap === 'all' ? ESSAY_QUESTIONS : ESSAY_QUESTIONS.filter(e => e.chapter === chap);
+            document.getElementById('essay-list-container').innerHTML = list.map(item => `
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-bold text-red-700 bg-red-50 px-2.5 py-1 rounded-lg">${item.chapter} • ${item.page}</span>
+                        <button onclick="document.getElementById('ans-${item.id}').classList.toggle('hidden')" class="text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-3 py-1.5 rounded-lg">
+                            👁️ Ẩn / Hiện dàn ý chuẩn
+                        </button>
+                    </div>
+                    <h3 class="font-bold text-slate-900 text-base">${item.q}</h3>
+                    <div id="ans-${item.id}" class="bg-amber-50/70 border border-amber-200/80 rounded-xl p-4 text-sm text-slate-800 whitespace-pre-line leading-relaxed">
+                        ${item.ans}
+                    </div>
+                </div>
+            `).join('');
+        }
+    </script>
+</body>
+</html>
